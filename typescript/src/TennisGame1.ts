@@ -12,6 +12,15 @@ export class TennisGame1 implements TennisGame {
     this.player2Name = player2Name;
   }
 
+  private isDraw() {
+    return this.m_score1 === this.m_score2;
+  }
+
+  private isEndGame() {
+    const maxGameScore: TennisScore = 4
+    return this.m_score1 >= maxGameScore || this.m_score2 >= maxGameScore
+  }
+
   wonPoint(playerName: string): void {
     if (playerName === this.player1Name)
       this.m_score1 += 1;
@@ -22,18 +31,9 @@ export class TennisGame1 implements TennisGame {
   getScore(): string {
     let score: string = '';
     let tempScore: TennisScore = 0;
-    const maxGameScore: TennisScore = 4
-
-    if (this.m_score1 === this.m_score2) {
-      score = this.handleDraw();
-    }
-    else if (this.m_score1 >= maxGameScore || this.m_score2 >= maxGameScore) {
-      score = this.handleEndGame(score);
-    }
-    else {
-      ({ tempScore, score } = this.calculateTempScore(tempScore, score));
-    }
-    return score;
+    if (this.isDraw()) return this.handleDraw();
+    if (this.isEndGame()) return this.handleEndGame(score);
+    return this.calculateTempScore(tempScore, score)
   }
 
   private calculateTempScore(tempScore: TennisScore, score: string) {
@@ -42,7 +42,7 @@ export class TennisGame1 implements TennisGame {
       else { score += '-'; tempScore = this.m_score2; }
       score = this.appendScore(tempScore, score);
     }
-    return { tempScore, score };
+    return score;
   }
 
   private appendScore(tempScore: TennisScore, score: string) {
