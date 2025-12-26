@@ -27,31 +27,31 @@ export class TennisGame5 implements TennisGame {
         1: "Love-Fifteen",
         2: "Love-Thirty",
         3: "Love-Forty",
-        4: "Win for player2"},
+        4: `Win for ${this.player2Name}`},
 
       1: {0: "Fifteen-Love",
         1: "Fifteen-All",
         2: "Fifteen-Thirty",
         3: "Fifteen-Forty",
-        4: "Win for player2"},
+        4: `Win for ${this.player2Name}`},
 
       2: {0: "Thirty-Love",
         1: "Thirty-Fifteen",
         2: "Thirty-All",
         3: "Thirty-Forty",
-        4: "Win for player2"},
+        4: `Win for ${this.player2Name}`},
 
       3: {0: "Forty-Love",
         1: "Forty-Fifteen",
         2: "Forty-Thirty",
         3: "Deuce",
-        4: "Advantage player2"},
+        4: `Advantage ${this.player2Name}`},
 
-      4: {0: "Win for player1",
-        1: "Win for player1",
-        2: "Win for player1",
-        3: "Advantage player1",
-        4: "Deuce"}
+      4: {0: `Win for ${this.player1Name}`,
+        1: `Win for ${this.player1Name}`,
+        2: `Win for ${this.player1Name}`,
+        3: `Advantage ${this.player1Name}`,
+        4: `Deuce`}
     }
 
     // @ts-ignore
@@ -60,7 +60,7 @@ export class TennisGame5 implements TennisGame {
   }
 
   wonPoint(playerName: string): void {
-    if (playerName === 'player1')
+    if (playerName === this.player1Name)
       this.player1Score += 1;
     else
       this.player2Score += 1;

@@ -103,7 +103,7 @@ export class TennisGame6 implements TennisGame {
   }
 
   wonPoint(playerName: string): void {
-    if (playerName === 'player1')
+    if (playerName === this.player1Name)
       this.player1Score += 1;
     else
       this.player2Score += 1;

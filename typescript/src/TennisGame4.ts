@@ -45,7 +45,7 @@ export class TennisGame4  implements TennisGame {
     }
 
     wonPoint(playerName: string): void {
-        if (playerName === 'player1')
+        if (playerName === this.server)
             this.serverScore += 1;
         else
             this.receiverScore += 1;

@@ -12,25 +12,27 @@ function getAllScores(): Array<[number, number, string]> {
 
 const scores: Array<[number, number, string]> = getAllScores();
 
-function checkScore(game: TennisGame, player1Score: number, player2Score: number, expectedScore: string): void {
+function checkScore(game: TennisGame, player1Name: string, player2Name: string, player1Score: number, player2Score: number, expectedScore: string): void {
   const highestScore: number = Math.max(player1Score, player2Score);
   for (let i = 0; i < highestScore; i++) {
     if (i < player1Score) {
-      game.wonPoint('player1');
+      game.wonPoint(player1Name);
     }
     if (i < player2Score) {
-      game.wonPoint('player2');
+      game.wonPoint(player2Name);
     }
   }
   expect(game.getScore()).to.be.equals(expectedScore);
 }
 
 describe('TennisGame', function () {
+  const player1Name = 'Moustafa';
+  const player2Name = 'Ibrahim';
 
   describe('TennisGame1', function () {
     scores.forEach(([player1Score, player2Score, expectedScore]) => {
       it(`scores ${player1Score}:${player2Score} as ${expectedScore}`, function () {
-        checkScore(new TennisGame1('player1', 'player2'), player1Score, player2Score, expectedScore);
+        checkScore(new TennisGame1(player1Name, player2Name), player1Name, player2Name, player1Score, player2Score, expectedScore);
       });
     });
   });
@@ -38,7 +40,7 @@ describe('TennisGame', function () {
   describe('TennisGame2', function () {
     scores.forEach(([player1Score, player2Score, expectedScore]) => {
       it(`scores ${player1Score}:${player2Score} as ${expectedScore}`, function () {
-        checkScore(new TennisGame2('player1', 'player2'), player1Score, player2Score, expectedScore);
+        checkScore(new TennisGame2(player1Name, player2Name), player1Name, player2Name, player1Score, player2Score, expectedScore);
       });
     });
   });
@@ -46,7 +48,7 @@ describe('TennisGame', function () {
   describe('TennisGame3', function () {
     scores.forEach(([player1Score, player2Score, expectedScore]) => {
       it(`scores ${player1Score}:${player2Score} as ${expectedScore}`, function () {
-        checkScore(new TennisGame3('player1', 'player2'), player1Score, player2Score, expectedScore);
+        checkScore(new TennisGame3(player1Name, player2Name), player1Name, player2Name, player1Score, player2Score, expectedScore);
       });
     });
   });
@@ -54,7 +56,7 @@ describe('TennisGame', function () {
   describe('TennisGame4', function () {
     scores.forEach(([player1Score, player2Score, expectedScore]) => {
       it(`scores ${player1Score}:${player2Score} as ${expectedScore}`, function () {
-        checkScore(new TennisGame4('player1', 'player2'), player1Score, player2Score, expectedScore);
+        checkScore(new TennisGame4(player1Name, player2Name), player1Name, player2Name, player1Score, player2Score, expectedScore);
       });
     });
   });
@@ -62,7 +64,7 @@ describe('TennisGame', function () {
   describe('TennisGame5', function () {
     scores.forEach(([player1Score, player2Score, expectedScore]) => {
       it(`scores ${player1Score}:${player2Score} as ${expectedScore}`, function () {
-        checkScore(new TennisGame5('player1', 'player2'), player1Score, player2Score, expectedScore);
+        checkScore(new TennisGame5(player1Name, player2Name), player1Name, player2Name, player1Score, player2Score, expectedScore);
       });
     });
   });
@@ -70,7 +72,7 @@ describe('TennisGame', function () {
   describe('TennisGame6', function () {
     scores.forEach(([player1Score, player2Score, expectedScore]) => {
       it(`scores ${player1Score}:${player2Score} as ${expectedScore}`, function () {
-        checkScore(new TennisGame6('player1', 'player2'), player1Score, player2Score, expectedScore);
+        checkScore(new TennisGame6(player1Name, player2Name), player1Name, player2Name, player1Score, player2Score, expectedScore);
       });
     });
   });
