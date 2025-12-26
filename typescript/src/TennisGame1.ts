@@ -1,8 +1,9 @@
 import { TennisGame } from './TennisGame';
+import { TennisScore, TennisScoreDrawMap, TennisScoreMap } from './TennisScore.type';
 
 export class TennisGame1 implements TennisGame {
-  private m_score1: number = 0;
-  private m_score2: number = 0;
+  private m_score1: TennisScore = 0;
+  private m_score2: TennisScore = 0;
   private player1Name: string;
   private player2Name: string;
 
@@ -20,63 +21,36 @@ export class TennisGame1 implements TennisGame {
 
   getScore(): string {
     let score: string = '';
-    let tempScore: number = 0;
+    let tempScore: TennisScore = 0;
+    const maxGameScore: TennisScore = 4
+
     if (this.m_score1 === this.m_score2) {
-      score = this.handleDraw(score);
+      score = this.handleDraw();
     }
-    else if (this.m_score1 >= 4 || this.m_score2 >= 4) {
+    else if (this.m_score1 >= maxGameScore || this.m_score2 >= maxGameScore) {
       score = this.handleEndGame(score);
     }
     else {
-      ({ tempScore, score } = this.handleTempScore(tempScore, score));
+      ({ tempScore, score } = this.calculateTempScore(tempScore, score));
     }
     return score;
   }
 
-  private handleTempScore(tempScore: number, score: string) {
+  private calculateTempScore(tempScore: TennisScore, score: string) {
     for (let i = 1; i < 3; i++) {
       if (i === 1) tempScore = this.m_score1;
       else { score += '-'; tempScore = this.m_score2; }
-      score = this.mapScore(tempScore, score);
+      score = this.appendScore(tempScore, score);
     }
     return { tempScore, score };
   }
 
-  private mapScore(tempScore: number, score: string) {
-    switch (tempScore) {
-      case 0:
-        score += 'Love';
-        break;
-      case 1:
-        score += 'Fifteen';
-        break;
-      case 2:
-        score += 'Thirty';
-        break;
-      case 3:
-        score += 'Forty';
-        break;
-    }
-    return score;
+  private appendScore(tempScore: TennisScore, score: string) {
+    return score + TennisScoreMap[tempScore];
   }
 
-  private handleDraw(score: string) {
-    switch (this.m_score1) {
-      case 0:
-        score = 'Love-All';
-        break;
-      case 1:
-        score = 'Fifteen-All';
-        break;
-      case 2:
-        score = 'Thirty-All';
-        break;
-      default:
-        score = 'Deuce';
-        break;
-
-    }
-    return score;
+  private handleDraw() {
+    return TennisScoreDrawMap[this.m_score1];
   }
 
   private handleEndGame(score: string) {
