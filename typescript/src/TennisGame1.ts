@@ -30,18 +30,15 @@ export class TennisGame1 implements TennisGame {
 
   getScore(): string {
     let score: string = '';
-    let tempScore: TennisScore = 0;
     if (this.isDraw()) return this.handleDraw();
     if (this.isEndGame()) return this.handleEndGame(score);
-    return this.calculateTempScore(tempScore, score)
+    return this.calculateTempScore(score)
   }
 
-  private calculateTempScore(tempScore: TennisScore, score: string) {
-    for (let i = 1; i < 3; i++) {
-      if (i === 1) tempScore = this.m_score1;
-      else { score += '-'; tempScore = this.m_score2; }
-      score = this.appendScore(tempScore, score);
-    }
+  private calculateTempScore(score: string) {
+    score = this.appendScore(this.m_score1, score);
+    score += '-';
+    score = this.appendScore(this.m_score2, score);
     return score;
   }
 
@@ -54,11 +51,23 @@ export class TennisGame1 implements TennisGame {
   }
 
   private handleEndGame(score: string) {
-    const minusResult: number = this.m_score1 - this.m_score2;
-    if (minusResult === 1) score = `Advantage ${this.player1Name}`;
-    else if (minusResult === -1) score = `Advantage ${this.player2Name}`;
-    else if (minusResult >= 2) score = `Win for ${this.player1Name}`;
+    const scoreDifference: number = this.m_score1 - this.m_score2;
+    if (this.player1HasAdvantage(scoreDifference)) score = `Advantage ${this.player1Name}`;
+    else if (this.player2HasAdvantage(scoreDifference)) score = `Advantage ${this.player2Name}`;
+    else if (this.player1Wins(scoreDifference)) score = `Win for ${this.player1Name}`;
     else score = `Win for ${this.player2Name}`;
     return score;
+  }
+  
+  private player1HasAdvantage(diff: number): boolean {
+    return diff === 1;
+  }
+  
+  private player2HasAdvantage(diff: number): boolean {
+    return diff === -1;
+  }
+  
+  private player1Wins(diff: number): boolean {
+    return diff >= 2;
   }
 }
